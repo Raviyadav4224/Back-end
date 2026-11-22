@@ -1858,12 +1858,12 @@
 
 38. Generics - 
 
-    * Generics in Java provides a way to create Classes, Interfaces and methods with Type parameters.
+    * Generics in Java provides a way to create Classes, Interfaces and Methods with Type parameters
 
     * It allows you to write code with type safety
 
-    * It enhances code reusability since single classes, interfaces and methods can be used with different types
-        ensuring compile time type safety
+    * It enhances code reusability since single classes, interfaces and methods can be used with 
+      different types ensuring compile time type safety
 
     * Basic syntax -
         class Box<T> {
@@ -1872,18 +1872,26 @@
             public void setValue(T value) { this.value = value;}
         }
 
-    * Generics can be used with Classes , Methods and interfaces
+    * Generics can be used with Classes, Methods and Interfaces
 
-        Method - 
+        * Generic Method - 
+
             public static <T> void printArray(T[] array) {
                 for (T element : array) {
                     System.out.println(element);
                 }
             }
 
+        * Generic Interfaces -
+
+            interface Pair<K, V> {
+                K getKey();
+                V getValue();
+            }
+
     * Bounding (Extending) a Class -
 
-        Lower Bound -
+        Upper Bound -
 
             * We can restrict the type that can be used with Generics
 
@@ -1891,7 +1899,7 @@
 
             ** extends is for upper bounds — usable in class and method declarations
 
-        Upper Bound -
+        Lower Bound -
         
             * class Box<T super Number> - means any Type T can be super class of Number
 
@@ -1909,33 +1917,64 @@
             (? extends T): Represents any type that is a subtype of T
             (? super T): Represents any type that is a supertype of T
 
-        * ? extends T (upper bound) => read-only producer.
+        * ? extends T (upper bound) => read-only producer
 
-        * ? super T (lower bound) => write-only consumer.
+        * ? super T (lower bound) => write-only consumer
 
-    * Generic Interfaces -
+    * Java supports extends for named type parameters and wildcards, but super only for wildcards.
+      Java's type-parameter declaration syntax supports upper bounds, whereas lower-bounded wildcards represent an unknown type constrained by a supertype relationship
 
-        interface Pair<K, V> {
-            K getKey();
-            V getValue();
-        }
+    * PECS Principle (Producer Extends, Consumer Super) -
 
-    * Generics with Collection -
+        * It allows the developer to choose right bounded wildcards say extends or super
 
-        List<Integers> num=new ArrayList<>();
+        * Producer = Source = Reading = extends
+          Consumer = Destination = Writing = super
 
-    * Wildcards (super, extends) only allowed in method parameters, not in class type parameters.
+        * Example -
 
-    * Generics use TYPE ERASURE which means type information is removed during compile time.
+            Producer -
+            
+            public void printNumbers(
+                    List<? extends Number> list) {
+
+                for (Number n : list) {
+                    System.out.println(n);
+                }
+            }
+            Integer, Double, Number all these types produce values that can safely be read as Number
+
+            Consumer -
+
+                public void addNumbers(
+                    List<? super Integer> list) {
+
+                    list.add(10);
+                    list.add(20);
+                }
+            Adding Integer or Double is not safe because the actual list type is unknown
+    
+    * Wildcards (super, extends) only allowed in method parameters, return type or local variable and
+      not in class type parameters
+
+        class Box<?> - Not Valid
+        interface Repo<?> - Not Valid
+        void print(List<? extends Number> list)	- Valid
+        List<? super Integer> getList()	- Valid
+        List<?> list - Valid
+        List<? extends Number> numbers - Valid
+
+    * Generics use TYPE ERASURE which means type information is removed during compile time
       At runtime all Box<T> objects are treated as Box<Object>, Therefore we cannot instantiate Generics
       with primitive types
+      Also Box<T extends Number> is treated as Nox<Number> at compile time
 
     * We cannot instantiate a generic object like this
     
         T obj = new T();  // ❌ NO — Not allowed
-        Why not ? Because of Type Erasure in Java. During compilation, Java removes the generic type 
-        info (T) and replaces it with Object or the bound. So the JVM doesn't know what T really 
-        is at runtime.
+        Why not ? Because of Type Erasure in Java, During compilation, Java removes the generic type 
+        info (T) and replaces it with Object or the bound, So the JVM doesn't know what T really 
+        is at runtime
 
 39. Date, Time & DateTime API - 
 
