@@ -1,11 +1,9 @@
 1. JDBC (Java Database Connectivity) -
 
-    JDBC is an API in Java that is used to connect Java applications to Relational Databases
-    to execute SQL queries
+    * JDBC is an API in Java that is used to connect Java applications to Relational Databases
+      to execute SQL queries
 
-    Java.sql package provides classes and interfaces to 
-        Connect to Database
-        Perform CRUD Operations
+    * Java.sql package provides classes and interfaces to Connect to Database and Perform CRUD Operations
 
     * JDBC acts as a Bridge between Java Application and Database
 
@@ -76,8 +74,9 @@
  
 7. Transactions in JDBC -
     
-    Transactions are group of SQL queries that run as a single unit
-    Here either all operations succeeds or none does
+    * Transactions are group of SQL queries that run as a single unit
+      Here either all operations succeeds or none does
+
     * By default JDBC runs in auto commit mode i.e each SQL query is commited after execution
 
         example -
@@ -103,15 +102,15 @@
 
 8. Connection Pooling -
 
-    Connection Pooling is a technique of reusing database connections so that new connections aren't 
-    created for every single request.
+    * Connection Pooling is a technique of reusing database connections so that new connections aren't 
+      created for every single request
     
-    * By default, JDBC does not provide connection pooling.
+    * By default, JDBC does not provide connection pooling
 
-    * To enable pooling, we need to use external libraries like:
-        HikariCP (default in Spring Boot)
-        Apache DBCP
-        C3P0
+    * To enable pooling, we need to use external libraries like -
+      HikariCP (default in Spring Boot)
+      Apache DBCP
+      C3P0
     
     * Example - 
 
@@ -146,4 +145,4 @@
 
 		datasource.close();
     
-    * Here datasource.getConnection() uses Pool to get a connection and doesn't creates new connection. 
+    * Here datasource.getConnection() uses Pool to get a connection and doesn't creates new connection
