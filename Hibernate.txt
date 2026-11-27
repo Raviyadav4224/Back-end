@@ -1,6 +1,6 @@
 1. Hibernate -
 
-    It is an Object Relational Mapping ( ORM ) Framework which simplifies the interaction of Java
+    It is an Object Relational Mapping (ORM) Framework which simplifies the interaction of Java
     applications with Relational Databases using Java classes and objects
 
     It supports -
@@ -8,7 +8,7 @@
         Mapping of Java classes/objects to relational database tables
         Provides caching support (First Level and Second Level)
         Supports declarative Transaction management
-        Hibernate Query Language ( HQL ) which is database independent
+        Hibernate Query Language (HQL) which is database independent
 
 2. Limitations of JDBC -
 
@@ -20,19 +20,23 @@
 
 3. JPA vs Hibernate -
 
-    Java Persistence API ( JPA ) -
+    Java Persistence API (JPA) -
 
-        It is an specification for accessing ,managing and persisting data between Java classes and 
-        databases
-        It contains a standard set of interfaces and annotations that defines how ORM should be implemented
+        * It is an specification for accessing, managing and persisting data between Java classes and 
+          databases
+
+        * It contains a standard set of interfaces and annotations that defines how ORM should be 
+          implemented
+        
         * Hibernate is an implementation of JPA i.e it is made on top of JPA
+
         * Some popular JPA implementations include EclipseLink, OpenJPA, Hibernate etc
 
 4. Hibernate Architecture -
 
     1. Configuration - 
 
-            Reads hibernate.cfg.xml (or properties file).
+            Reads hibernate.cfg.xml (or properties file)
             Sets up Hibernate with:
                 DB connection details
                 Entity class mappings
@@ -42,9 +46,9 @@
 
     2. SessionFactory (Heavyweight, Thread-safe 🔐)
 
-            Created from Configuration.
-            Acts like a factory for Session objects.
-            Immutable and should be created once and reused throughout the application.
+            Created from Configuration
+            Acts like a factory for Session objects
+            Immutable and should be created once and reused throughout the application
 
             SessionFactory factory = config.buildSessionFactory();
 
@@ -59,8 +63,8 @@
 
     4. Transaction -
 
-            Optional but strongly recommended.
-            Wraps DB operations for atomicity and rollback.
+            Optional but strongly recommended
+            Wraps DB operations for atomicity and rollback
             Transaction tx = session.beginTransaction();
             session.save(user);
             tx.commit();
@@ -75,8 +79,8 @@
 
     6. JDBC (Database Layer) - 
 
-            Hibernate finally talks to the database via JDBC.
-            All SQL generated from HQL or session operations is converted into JDBC calls.
+            Hibernate finally talks to the database via JDBC
+            All SQL generated from HQL or session operations is converted into JDBC calls
 
     * Level 1 cache by default - at SESSION Level
     * Level 2 cache can be implemented using Redis - at SessionFactory Level
@@ -136,7 +140,7 @@
 
         * Configuration object automatically loads the hibernate.properties file placed in classpath
             example - 
-                Create a Configuration instance. This automatically loads the hibernate.properties file if it's in the classpath.
+                Create a Configuration instance. This automatically loads the hibernate.properties file if it's in the classpath
                 Configuration configuration = new Configuration();
 
     3. Using Configuration class -
