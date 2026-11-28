@@ -79,8 +79,8 @@
 
     6. JDBC (Database Layer) - 
 
-            Hibernate finally talks to the database via JDBC
-            All SQL generated from HQL or session operations is converted into JDBC calls
+        Hibernate finally talks to the database via JDBC
+        All SQL generated from HQL or session operations is converted into JDBC calls
 
     * Level 1 cache by default - at SESSION Level
     * Level 2 cache can be implemented using Redis - at SessionFactory Level
@@ -267,7 +267,7 @@
         example -
         @OneToMany(mappedBy = "department", fetch = FetchType.EAGER)
         private List<Employee> employees;
-        fetch a Department, its employees list is also fetched instantly.
+        fetch a Department, its employees list is also fetched instantly
 
         Session session = sessionFactory.openSession();
         Department dept = session.get(Department.class, 1); // DB hit immediately
@@ -296,10 +296,10 @@
 
         Configuration -
                 # Caching settings (if caching is enabled)
-                hibernate.cache.use_second_level_cache=true
-                hibernate.cache.use_query_cache=true
-                hibernate.cache.region.factory_class=org.redisson.hibernate.RedissonRegionFactory
-                hibernate.cache.redisson.config=redisson.yaml
+                hibernate.cache.use_second_level_cache = true
+                hibernate.cache.use_query_cache = true
+                hibernate.cache.region.factory_class = org.redisson.hibernate.RedissonRegionFactory
+                hibernate.cache.redisson.config = redisson.yaml
         
         Packages - 
             <!--  Hibernate package -->
@@ -382,7 +382,7 @@
         
         It is on the non-owning side
         Always use the field name (not class name, not column name) from the owning side of the 
-        relationship.
+        relationship
 
         example -
 
@@ -406,7 +406,7 @@
 
     Hibernate Query Language is an Object oriented version of SQL
     Instead of Table and column names we use Java class and property names
-    It is case-insensitive ( except Java class/ property names )
+    It is case-insensitive ( except Java class / property names )
     It queries the database via mapped Java classes and not directly via tables
 
     Basic Queries - 
