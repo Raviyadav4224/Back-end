@@ -165,47 +165,47 @@
 
 6. Steps to connect to Hibernate -
 
-        1. Load Configuration -
+    1. Load Configuration -
 
-            Configuration config = new Configuration().configure();
+        Configuration config = new Configuration().configure();
 
-            * For adding path manually - .configure("path/to/hibernate.cfg.xml")
+        * For adding path manually - .configure("path/to/hibernate.cfg.xml")
 
-            * For loading hibernate.properties manually -
-                Properties props = new Properties();
-                props.load(new FileInputStream("src/main/resources/config/hibernate.properties"));
-			    sessionFactory = new Configuration().addProperties(props).addAnnotatedClass(User.class)
-					.buildSessionFactory();
+        * For loading hibernate.properties manually -
+            Properties props = new Properties();
+            props.load(new FileInputStream("src/main/resources/config/hibernate.properties"));
+            sessionFactory = new Configuration().addProperties(props).addAnnotatedClass(User.class)
+                .buildSessionFactory();
 
-        2. Build SessionFactory -
+    2. Build SessionFactory -
 
-            SessionFactory sessionFactory = config.buildSessionFactory();
+        SessionFactory sessionFactory = config.buildSessionFactory();
 
-        3. Open Session -
-        
-            Session session = sessionFactory.openSession();
+    3. Open Session -
+    
+        Session session = sessionFactory.openSession();
 
-        4. Begin Transaction -
+    4. Begin Transaction -
 
-            Transaction tx = session.beginTransaction();
+        Transaction tx = session.beginTransaction();
 
-        5. Perform DB Operation -
+    5. Perform DB Operation -
 
-            User user = new User("ravi", "ravi@gmail.com");
-            session.save(user);
+        User user = new User("ravi", "ravi@gmail.com");
+        session.save(user);
 
-        6. Commit Transaction -
+    6. Commit Transaction -
 
-            tx.commit();
+        tx.commit();
 
-        7. Rollback if Exception Occurs -
+    7. Rollback if Exception Occurs -
 
-            if (tx != null) tx.rollback();
+        if (tx != null) tx.rollback();
 
-        8. Close Session & SessionFactory-
+    8. Close Session & SessionFactory-
 
-            session.close();
-            sessionFactory.close();
+        session.close();
+        sessionFactory.close();
 
 7. CRUD Operation -
 
@@ -242,7 +242,7 @@
 
 8. Selective and Transient -
 
-9. Lazy vs Eager loading ( load vs get )-
+9. Lazy vs Eager loading (load vs get)-
 
     Lazy Loading -
 
@@ -362,7 +362,7 @@
         joinColumns	Refers to the owning entity's foreign key (Book)
         inverseJoinColumns	Refers to the other entity's foreign key (Category)
 
-    Owning Side / JoinColumn -
+    Owning Side/JoinColumn -
 
         The entity with the foreign key column in its table is the owning side
 
@@ -406,11 +406,12 @@
 
     Hibernate Query Language is an Object oriented version of SQL
     Instead of Table and column names we use Java class and property names
-    It is case-insensitive ( except Java class / property names )
+    It is case-insensitive (except Java class/property names)
     It queries the database via mapped Java classes and not directly via tables
 
     Basic Queries - 
         * SELECT -
+        
             select u from User u
             select u.name, u.email from User u
         
