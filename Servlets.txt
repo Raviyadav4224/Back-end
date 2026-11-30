@@ -1,47 +1,45 @@
 1. Servlets -
 
-    These are plain Java classes that are used to handle Http Request and Http Response.
-    It runs on a server like Tomcat and helps to build dynamic web contents
+    * These are plain Java classes that are used to handle Http Request and Http Response
+      It runs on a server like Tomcat and helps to build dynamic web contents
 
-    ** For a Java class to be servlet it must extend the HttpServlet class
+    ** For a Java class to be servlet it MUST extend the HttpServlet class
 
-    example -
+    * example -
 
         public class HelloServlet extends HttpServlet {
-        protected void doGet(HttpServletRequest request, HttpServletResponse response) {
-            try {
-                PrintWriter writer = response.getWriter();
-                writer.print("Hello From HelloServlet Java Class");
-            } catch (IOException e) {
-                e.printStackTrace();
+            protected void doGet(HttpServletRequest request, HttpServletResponse response) {
+                try {
+                    PrintWriter writer = response.getWriter();
+                    writer.print("Hello From HelloServlet Java Class");
+                } catch (IOException e) {
+                    e.printStackTrace();
+                        }
             }
-            }
-            }
+        }
 
-    *To map URL's we can use 
-        web.xml configuration 
-        @WebServlet('/path') annotation
+    * To map URL's we can use - web.xml configuration or @WebServlet('/path') annotation
 
 2. Tomcat -
 
     It a web server and a SERVLET container
     It is a place where we deploy our web applications
-    It takes care of running Servlets and serves JSP 
+    It takes care of running Servlets and serves JSP
 
 3. Servlet Web Application -
 
     Servlets (Java Classes) are used to handle Backend logic
-    JSP - Used to deliver HTML dynamically ( HTML + Java )
+    JSP - Used to deliver HTML dynamically (HTML + Java)
     Tomcat - Servlet container used to run the web application where this app is deployed
 
-4. JSP ( Java Server Pages ) -
+4. JSP (Java Server Pages) -
 
-    JSP helps to embed Java class into HTML i.e writing Java inside HTML is done using JSP
+    * JSP helps to embed Java class into HTML i.e writing Java inside HTML is done using JSP
 
     * Behind the scene JSP's are compiled into Servlet class by the server
+    
     * JSP: HTML with bits of Java using <% %>, <%= %> 
-        example -
-         <h2>Hello, <%= request.getAttribute("name") %> from JSP!</h2>
+      example - <h2>Hello, <%= request.getAttribute("name") %> from JSP!</h2>
 
 5. Servlet Life Cycle Methods -
 
@@ -64,10 +62,13 @@
 
 7. Request Dispatching -
 
-    It is a mechanism used by Servlets to transfer control from one Servlet to another without Client
-    being aware
+    * It is a mechanism used by Servlets to transfer control from one Servlet to another without Client
+      being aware
+
     * It is used to forward a request from one servlet to another
+
     * It is used to include response from one servlet to another
+
     * It is also used to implement MVC pattern i.e forwarding to JSP from a server 
 
     example - 
@@ -78,9 +79,10 @@
 
 8. Maven -
 
-    It is a build tool for Java applications
+    * It is a build tool for Java applications
     
-    It is used to manage dependencies, Building and Packaging your application, Running Tests, Deploying Artifacts
+    * It is used to manage dependencies, Building and Packaging your application, Running Tests, 
+      Deploying Artifacts
 
     * It is similar to VITE, PARCEL, WEBPACK, CREATE REACT APP etc in Front end development
 
@@ -101,7 +103,7 @@
 
         mvn package -DskipTests - Builds the application without running unit tests
 
-9. POM ( Project Object Model ) -
+9. POM (Project Object Model) -
 
     It contains project configuration detials like project info, dependencies, pluggins, build settings etc
     * It is similar to package.json
