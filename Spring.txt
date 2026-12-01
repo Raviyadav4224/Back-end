@@ -4,16 +4,16 @@
 
     It Reduces the boiler plate code
 
-    Makes application loosely coupled
+    Makes application LOOSELY coupled
 
     Supports various modules like Spring MVC, Spring Data JPA, Spring AOP, Spring Security etc
 
 2. Inversion of Control (IoC) -
 
-    It is a principle where the control of creating and managing objects is given to the Spring container
+    It is a principle where the control of creating and managing Objects is given to the Spring Container
     instead of developer manually creating them
 
-        W/O IoC ( Traditionally ) -
+        W/O IoC (Traditionally) -
 
             Car car = new Car("Toyota") - Tight Coupling
         
@@ -34,16 +34,12 @@
     This is the Heart of Spring Framework and is responsible for managing the Lifecycle of Java objects,
     known as Beans
 
-    It instantiates objects (Beans)
-
-    Manages their Lifecycle
-
-    Injects Dependencies
+    It instantiates objects (Beans), Manages their Lifecycle and Injects Dependencies
 
     These are of two types -
 
-        Bean Factory Level
-        ApplicationContext Level
+        BeanFactory IoC Container (Basic)
+        ApplicationContext IoC Container (Advance)
 
 4. Spring Beans -
 
@@ -80,7 +76,7 @@
                     }
                 }
 
-            * @Autowired is optional here because Spring auto-wires the only constructor.
+            * @Autowired is optional here because Spring auto-wires the only constructor
 
         Setter Injection - 
 
@@ -132,7 +128,7 @@
 
             Battery is sealed inside the car, cannot replace easily
         
-    *   Use constructor injection + final for required dependencies
+    *   Use Constructor Injection + final for required dependencies
         Use setter injection for optional or late-bound dependencies
         Avoid field injection in real-world, testable codebases
 
@@ -317,7 +313,12 @@
 
         @Autowired	
 
-            Automatically injects a bean by type
+            Automatically injects a bean BY TYPE
+            Dependency Resolution
+            - By type (default) i.e Find bean by matching the required Class/Interface
+            - By qualifier
+            - By primary
+            - By name (fallback in applicable cases)
 
         @Qualifier	
 
@@ -385,11 +386,11 @@
 
             websocket -
             
-                One instance per WebSocket	WebSocket apps
+                One instance per WebSocket apps
 
-        * @Service, @Repository, and @Controller are specialized forms of @Component.
+        * @Service, @Repository, and @Controller are specialized forms of @Component
           They register the class as a Spring bean, add semantic meaning, and in some cases, provide extra 
-          behavior.
+          behavior
 
           for example - 
 
@@ -397,7 +398,7 @@
             into Spring’s DataAccessException hierarchy
         
             @Controller - Internally acts as a @Component, plus enables request mapping via annotations like 
-            @GetMapping, @PostMapping, etc.
+            @GetMapping, @PostMapping, etc
 
     Java-based Configuration -
 
@@ -415,7 +416,7 @@
 6. Spring AOP (Aspect-Oriented Programming) -
 
     * Spring AOP is used to add cross-cutting concerns like logging, security, or performance monitoring 
-      without modifying the actual business logic. 
+      without modifying the actual business logic
       
     * It allows us to inject custom code before, after, or around method executions using annotations 
       like @Before, @After, @Around, etc
@@ -424,12 +425,12 @@
 
         | Term                              | Simple Definition                                                                                    | Example                                                              |
         | --------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-        | AOP (Aspect-Oriented Programming) | A way to write code for tasks like logging, security, etc., separately from main business logic.     | Add logging to every service method without editing each method. |
-        | Aspect                            | A class where your cross-cutting logic (like logging) lives.                                         | `LoggingAspect` class                                                |
-        | Advice                            | The code you want to run before/after/around a method.                                               | `@Before` advice logs method name before it's called.                |
-        | Join Point                        | A specific point in the code like a method call where advice can be applied.                         | `getUser()` method in `UserService`                                  |
-        | Pointcut                          | A rule or expression that tells where the advice should apply.                                       | `execution(* com.ravi.service.*.*(..))`                              |
-        | Weaving                           | The process of injecting advice into target methods during runtime.                                  | Spring uses proxies to do this.                                      |
+        | AOP (Aspect-Oriented Programming) | A way to write code for tasks like logging, security, etc., separately from main business logic      | Add logging to every service method without editing each method. |
+        | Aspect                            | A class where your cross-cutting logic (like logging) lives                                          | `LoggingAspect` class                                                |
+        | Advice                            | The code you want to run before/after/around a method                                                | `@Before` advice logs method name before it's called.                |
+        | Join Point                        | A specific point in the code like a method call where advice can be applied                          | `getUser()` method in `UserService`                                  |
+        | Pointcut                          | A rule or expression that tells where the advice should apply                                        | `execution(* com.ravi.service.*.*(..))`                              |
+        | Weaving                           | The process of injecting advice into target methods during runtime                                   | Spring uses proxies to do this.                                      |
 
     * execution(* com.ravi.annotation..*(..)) 
 
@@ -440,7 +441,7 @@
         Here - 
 
             * means any return type 
-                void , String anything
+                void, String anything
 
             com.ravi.annotation.. means the base package and its sub-packages
                 .. double dot means match any class inside this package and sub-package 
@@ -493,7 +494,7 @@
 
 7. Spring AOP Logging -
 
-    * Springboot by default provides SLF4J ( Simple Logging Facade for Java ) and Logback for Logging activities
+    * Springboot by default provides SLF4J (Simple Logging Facade for Java) and Logback for Logging activities
 
     * In Springboot application.properties file is used to configure the Logging details whereas for core
       Spring application we need to use logback.xml 
