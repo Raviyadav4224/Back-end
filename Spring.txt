@@ -558,37 +558,37 @@
                 Needed when using WebApplicationInitializer and DispatcherServlet manually 
                 (i.e., not using Spring Boot)
 
-    * Spring MVC (Traditional) vs Spring Boot ( MVC )
+    * Spring MVC (Traditional) vs Spring Boot (MVC)
 
         Spring -
             
-            Requires external Tomcat or other servlet containers.
-            Application is packaged as a WAR (.war) file.
-            WAR is deployed manually to a servlet container (like tomcat:10-jdk17 in Docker).
-            Servlet container must be managed and configured separately.
-            Docker deployment requires a Tomcat base image.
-            Common use in legacy or enterprise apps.
+            Requires external Tomcat or other servlet containers
+            Application is packaged as a WAR (.war) file
+            WAR is deployed manually to a servlet container (like tomcat:10-jdk17 in Docker)
+            Servlet container must be managed and configured separately
+            Docker deployment requires a Tomcat base image
+            Common use in legacy or enterprise apps
         
         Spring Boot -
 
-            Comes with an embedded Tomcat (default), no need for external server.
-            Application is packaged as a JAR (.jar) file.
-            Run directly using java -jar app.jar.
-            Docker deployment is simpler using a Java base image (e.g., openjdk:17).
-            Easy to configure and production-ready out of the box.
-            Supports replacing Tomcat with Jetty or Undertow if needed.
+            Comes with an embedded Tomcat (default), no need for external server
+            Application is packaged as a JAR (.jar) file
+            Run directly using java -jar app.jar
+            Docker deployment is simpler using a Java base image (e.g., openjdk:17)
+            Easy to configure and production-ready out of the box
+            Supports replacing Tomcat with Jetty or Undertow if needed
 
 8. * Spring Web MVC -
 
     Traditional Servlet Development (with Tomcat)
 
-        In this case, you’re working directly with Jakarta Servlet API.
+        In this case, you’re working directly with Jakarta Servlet API
 
         Typical steps:
         
-            Use @WebServlet("/hello") to map a URL.
-            Create a class extending HttpServlet.
-            Override methods like doGet() or doPost().
+            Use @WebServlet("/hello") to map a URL
+            Create a class extending HttpServlet
+            Override methods like doGet() or doPost()
 
         example -
 
@@ -602,7 +602,7 @@
 
     Spring Core with Servlet API (Without Spring Boot)
 
-        Spring doesn't use @WebServlet directly (unless you're doing very low-level integration).
+        Spring doesn't use @WebServlet directly (unless you're doing very low-level integration)
         Instead, it uses:
         A configuration class like WebConfig
         A DispatcherServlet (core part of Spring MVC)
@@ -636,29 +636,29 @@
 
     What WebConfig does:
 
-        DispatcherServlet is registered via WebApplicationInitializer (or Boot).
-        DispatcherServlet intercepts all HTTP requests → forwards to controllers.
-        WebConfig (with @EnableWebMvc and @ComponentScan) tells Spring where to find controllers, services, etc.
-        WebConfig customizes MVC infrastructure → ViewResolvers, HandlerMappings, Formatters, Interceptors, etc.
-        So it can detect your @Controller, @Service, etc.
-        Adds ViewResolvers, HandlerMappings, and other MVC infrastructure.
+        DispatcherServlet is registered via WebApplicationInitializer (or Boot)
+        DispatcherServlet intercepts all HTTP requests → forwards to controllers
+        WebConfig (with @EnableWebMvc and @ComponentScan) tells Spring where to find controllers, services, etc
+        WebConfig customizes MVC infrastructure → ViewResolvers, HandlerMappings, Formatters, Interceptors, etc
+        So it can detect your @Controller, @Service, etc
+        Adds ViewResolvers, HandlerMappings, and other MVC infrastructure
 
-    * DispatcherServlet replaces the need for @WebServlet.
+    * DispatcherServlet replaces the need for @WebServlet
 
-    * Spring handles request routing based on annotations like @RequestMapping, @GetMapping, etc.
+    * Spring handles request routing based on annotations like @RequestMapping, @GetMapping, etc
 
     * The WebAppInitializer + WebConfig combo plays the role of both the web.xml and servlet mapping 
         config.
 
     ** DispatcherServlet processes all the incoming HTTP Requests and forwards it to correct 
-        controller/method
-        It is like Receptionist
-        In Spring MVC we have only one servlet which handles everything i.e DispatcherServlet
+       controller/method
+       It is like Receptionist
+       In Spring MVC we have only ONE SERVLET which handles everything i.e DispatcherServlet
 
     * In tradional servlets application where we were using Tomcat and @webservlet(path)
-        here we have to create multiple servlets to serve different urls say /products /users etc 
-        but with Spring MVC we can do it in one servlet using @Requestmapping and single Dispatcher 
-        Servlet is used
+      here we have to create multiple servlets to serve different urls say /products /users etc 
+      but with Spring MVC we can do it in ONE SERVLET using @Requestmapping and single Dispatcher 
+      Servlet is used
 
     * Filters - 
 
@@ -675,8 +675,8 @@
 
         For serving JSP files we need to configure JSP resolver in WebConfig file
         ** Need to use @Controller instead of @RestController, 
-            For @RestController = @Controller + @ResponseBody i.e return value is treated as Response body
-            and not view name resolver
+           For @RestController = @Controller + @ResponseBody i.e return value is treated as Response body
+           and not view name resolver
         
     * WebApplicationInitializer vs @WebFilter -
         
@@ -741,9 +741,9 @@
 
     * JWT -  <Header>.<Payload>.<Signature>
 
-            Header: Algorithm and token type.
+            Header: Algorithm and token type
 
-            Payload: Claims (data like userId, role, etc.).
+            Payload: Claims (data like userId, role, etc.)
 
             Signature: HMACSHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload), secret)
 
@@ -773,7 +773,7 @@
     }
 
     * Register the JWTFilter in ApplicationInitializer just like DispatcherServlet,
-        inside JWTFilter check and validate the token using JwtUtils.valdiateToken
+      inside JWTFilter check and validate the token using JwtUtils.valdiateToken
         
 11. Response Entity Object - 
     
