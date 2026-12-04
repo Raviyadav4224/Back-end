@@ -9,13 +9,13 @@
       queries manually
 
     * It provides built in repository interfaces such as JpaRepository, CrudRepository etc which provides
-      methods such as findById , save etc
+      methods such as findById, save etc
 
     * It also generates queries based on method names like findByUsername etc and supports custom queries 
       using @Query
 
-    * spring-boot-starter-jpa includes Hibernate as its default JPA provider , No need to manually manage 
-      packages , it auto configures everything , just the starter jpa and Database driver is all you need
+    * spring-boot-starter-jpa includes Hibernate as its default JPA provider, No need to manually manage 
+      packages, it auto configures everything, just the starter jpa and Database driver is all you need
 
 2. JPA vs Hibernate vs Spring Data JPA
 
@@ -103,11 +103,45 @@
         }
     }
 
-7. * @Transactional -  
+7. @Query annotation (JPQL and native SQL) - 
 
-    * It ensures that a series of database operation works as a single TestingUnit
+    Query annotation lets you write custom queries using JPQL or Native SQL Queries
 
-    * If any one of the operations fails the entire transaction is rolled back to maintain data consistency
+    JPQL - Based on Entity Class and fields
+        @Query(value = "SELECT u FROM users u WHERE u.username = :username")
+
+    Native SQL Query - Based on actual DB Table and Column Name
+        @Query(value = "SELECT * FROM users WHERE username = :username", nativeQuery = true)
+
+8. N + 1 Problem - 
+
+    List<User> users = userRepository.findAll();
+
+    when we do userRepo.findAll()
+
+    if user has OneToOne or OneToMany mapping
+
+    1st - It fetches all the users
+    2nd - For all the users it fetches its userprofile 
+
+    So for say N users , first it runs once then for every user it runs once
+    i.e Total: 1 (initial) + N (extra queries) = N + 1 queries
+
+    * Instead use JOIN FETCH which solves This
+    
+        @Query("SELECT u FROM User u JOIN FETCH u.userProfile") // single query
+        List<User> findAllUsersWithProfile()
+
+9. * @Transactional -  
+
+    * It ensures that a series of database operation works as a single unit
+
+    * If any one of the operations fails the entire transaction is rolled back to maintain data 
+      consistency
+
+    ** Spring uses AOP proxies to manage transaction boundaries around method execution
+       So if a method is marked as private, static or final or withing same class or is not a Spring
+       managed Bean, Spring proxies cannot be applied and thus Transactional doesn’t works
 
     * By default Transactional checks UNCHECKED EXCEPTIONS i.e RuntimeException and its subclasses
 
@@ -126,43 +160,14 @@
                 throw new RuntimeException("Rollback?");
             }
 
-8. @Query annotation (JPQL and native SQL) - 
-
-    Query annotation lets you write custom queries using JPQL or Native SQL Queries
-
-    JPQL - Based on Entity Class and fields
-        @Query(value = "SELECT u FROM users u WHERE u.username = :username")
-
-    Native SQL Query - Based on actual DB Table and Column Name
-        @Query(value = "SELECT * FROM users WHERE username = :username", nativeQuery = true)
-
-9. N + 1 Problem - 
-
-    List<User> users = userRepository.findAll();
-
-    when we do userRepo.findAll()
-
-    if user has OneToOne or OneToMany mapping
-
-    1st - It fetches all the users
-    2nd - For all the users it fetches its userprofile 
-
-    So for say N users , first it runs once then for every user it runs once
-    i.e Total: 1 (initial) + N (extra queries) = N + 1 queries
-
-    * Instead use FETCH JOIN which solves This
-    
-        @Query("SELECT u FROM User u JOIN FETCH u.userProfile") // single query
-        List<User> findAllUsersWithProfile()
-
 10. Scenario's where Transactional Applies -
 
     1. Spring marks a transaction for rollback when the exception is thrown and not caught within the
-       same transaction boundary.
+       same transaction boundary
 
         Example - 
 
-            1.   @Transactional
+            1.  @Transactional
                 public String transferMoney() {
                     try {
                         if (fromUser.getBalance() <= 0) {
@@ -176,15 +181,15 @@
                 
                 ** Here Exception is handled, so spring transaction doesnot marks it for Rollback
 
-            2.   @Transactional
+            2.  @Transactional
                 public String transferMoney() {
                         if (fromUser.getBalance() <= 0) {
                             throw new RuntimeException("Run time exceptoin");
                         }
                     }
 
-                ** Here Exception is not handled, so spring transaction marks it for Rollback and when Exception 
-                is thrown Rollback happens
+                ** Here Exception is not handled, so spring transaction marks it for Rollback and 
+                   when Exception is thrown Rollback happens
     
     2. Internal method calls for the same class, Spring Transactional doesnot apply , since Spring’s 
        transaction management relies on proxy-based interception, which is bypassed in such cases.
