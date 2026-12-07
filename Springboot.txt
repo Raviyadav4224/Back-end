@@ -322,15 +322,174 @@
 
     * Beans life cycle is managed by Spring IOC Container
 
-    * Beans Initilization (creates the Bean instance by calling the bean constructor)
-    
-    * Dependency Injection Using @Autowired, @Value 
+    * Spring Bean Lifecycle -
 
-    * @PostConstruct called immediately after dependencies are injected
+        1. Bean Instantiation -
         
-        It is used when we want to run initialization logic after the bean is created and all dependencies 
-        are injected, use case - Initialize data after injection
+            Spring creates the bean object using its constructor
 
-    * Beans ready to use, the bean can be utilized anywhere
+        2. Dependency Injection / Property Population -
+        
+            Spring injects dependencies using constructor, setter, or field injection and populates 
+            configured properties
 
-    * @PreDestroy() called just before the spring container shuts down, used for cleanup and closing resources
+        3. Aware Interfaces -
+
+            - BeanNameAware
+            - BeanFactoryAware
+            - ApplicationContextAware
+            Spring provides information about the container to the bean
+
+        4. BeanPostProcessor – Before Initialization -
+        
+            postProcessBeforeInitialization() executes
+        
+        5. Initialization Callbacks -
+
+            1. @PostConstruct
+            2. afterPropertiesSet()
+            3. Custom init-method defined at @Bean(initMethod = "customInit", destroyMethod = "customDestroy")
+        
+        6. BeanPostProcessor – After Initialization -
+            
+            postProcessAfterInitialization() executes
+            
+        7. Bean Ready to Use -
+        
+            The fully initialized bean becomes available to the application, potentially wrapped in an 
+            AOP proxy
+
+        8. Bean Destruction -
+        
+            When the application context shuts down:
+            1. @PreDestroy
+            2. destroy()
+            3. Custom destroy-method
+    
+    * Example -
+
+        public class PaymentUtil implements
+                BeanNameAware,
+                BeanFactoryAware,
+                ApplicationContextAware,
+                InitializingBean,
+                DisposableBean {
+
+            private UserRepository userRepo;
+
+            // 1. Constructor
+            public PaymentUtil() {
+                System.out.println("1. Constructor called");
+            }
+
+            // 2. Dependency Injection
+            public void setUserRepo(UserRepository userRepo) {
+                this.userRepo = userRepo;
+                System.out.println("2. UserRepository injected");
+            }
+
+            // 3. BeanNameAware
+            @Override
+            public void setBeanName(String name) {
+                System.out.println("3. Bean Name: " + name);
+            }
+
+            // 4. BeanFactoryAware
+            @Override
+            public void setBeanFactory(BeanFactory beanFactory) {
+                System.out.println("4. BeanFactory injected");
+            }
+
+            // 5. ApplicationContextAware
+            @Override
+            public void setApplicationContext(
+                    ApplicationContext applicationContext) {
+                System.out.println("5. ApplicationContext injected");
+            }
+
+            // 7. PostConstruct
+            @PostConstruct
+            public void init() {
+                System.out.println("7. @PostConstruct called");
+                System.out.println("UserRepository available: "
+                        + (userRepo != null));
+            }
+
+            // 8. InitializingBean
+            @Override
+            public void afterPropertiesSet() {
+                System.out.println("8. afterPropertiesSet() called");
+            }
+
+            // 9. Custom initialization method
+            public void customInit() {
+                System.out.println("9. Custom init method called");
+            }
+
+            // Business method
+            public void testPayment() {
+                System.out.println("PaymentUtil is ready to use");
+            }
+
+            // 11. PreDestroy
+            @PreDestroy
+            public void cleanup() {
+                System.out.println("11. @PreDestroy called");
+            }
+
+            // 12. DisposableBean
+            @Override
+            public void destroy() {
+                System.out.println("12. destroy() called");
+            }
+
+            // 13. Custom destruction method
+            public void customDestroy() {
+                System.out.println("13. Custom destroy method called");
+            }
+        }
+
+        public class AppConfig {
+
+            @Bean(initMethod = "customInit", destroyMethod = "customDestroy")
+            PaymentUtil paymentUtil(UserRepository userRepository) {
+
+                PaymentUtil paymentUtil = new PaymentUtil();
+
+                paymentUtil.setUserRepo(userRepository);
+
+                return paymentUtil;
+            }
+
+            @Bean
+            static MyBeanPostProcessor myBeanPostProcessor() {
+                return new MyBeanPostProcessor();
+            }
+        }
+
+        public class MyBeanPostProcessor implements BeanPostProcessor {
+
+            @Override
+            public Object postProcessBeforeInitialization(Object bean, String beanName) {
+
+                if (bean instanceof PaymentUtil) {
+                    System.out.println("5. Before Initialization: " + beanName);
+                }
+
+                return bean;
+            }
+
+            @Override
+            public Object postProcessAfterInitialization(Object bean, String beanName) {
+
+                if (bean instanceof PaymentUtil) {
+                    System.out.println("10. After Initialization: " + beanName);
+                }
+
+                return bean;
+            }
+        }
+
+    ** We use @PostConstruct to load initial data into an in-memory cache, because PostConstruct runs
+       after dependency injection and thus required repositories are available
+
