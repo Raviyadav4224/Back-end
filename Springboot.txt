@@ -320,7 +320,11 @@
 
 10. Bean life cycle -
 
-    * Beans life cycle is managed by Spring IOC Container
+    * Spring Bean Lifecycle refers to the complete process through which Spring manages a bean, starting 
+      from its creation and dependency injection to initialization, usage, and eventual destruction
+    
+    * Spring manages this lifecycle through the IoC container using lifecycle callbacks, aware 
+      interfaces, and BeanPostProcessors
 
     * Spring Bean Lifecycle -
 
@@ -361,7 +365,7 @@
 
         8. Bean Destruction -
         
-            When the application context shuts down:
+            When the application context shuts down -
             1. @PreDestroy
             2. destroy()
             3. Custom destroy-method
@@ -466,7 +470,7 @@
                 return new MyBeanPostProcessor();
             }
         }
-
+        
         public class MyBeanPostProcessor implements BeanPostProcessor {
 
             @Override
