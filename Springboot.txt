@@ -318,7 +318,7 @@
             return usrservice.registerUser(id, user, role);
         }
 
-10. Bean life cycle -
+10. Bean Life Cycle -
 
     * Spring Bean Lifecycle refers to the complete process through which Spring manages a bean, starting 
       from its creation and dependency injection to initialization, usage, and eventual destruction
