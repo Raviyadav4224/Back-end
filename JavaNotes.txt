@@ -770,7 +770,10 @@
               
               For Queue - Duplicates Allowed + order determines which element gets processed/removed next
               LinkedList / normal Queue => FIFO
-              PriorityQueue => Priority order (smaller value highest priority)
+
+              PriorityQueue => Follows Natural Sorting Order i.e Priority order (smaller value highest 
+              priority), Values are removed based on priority rather than insertion order
+
               Deque => can remove from Both ends
               
         * ArrayList vs LinkedList vs Vector -
