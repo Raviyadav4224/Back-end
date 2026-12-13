@@ -1129,7 +1129,7 @@
 
     * It is implemented by Logback, Log4J2 etc
 
-29. Threads, Runnable vs Callable, Deadlock ->
+29. Threads, Runnable vs Callable, Deadlocks and its Preventions ->
 
     Process -
 
@@ -1477,25 +1477,25 @@
         0 --> Least priority
         5 --> Normal priority
         10 --> Highest priority
-
+    
     * Deadlock -
 
         * Deadlock occurs when two or more threads wait forever for resources locked by each other
 
         * Example -
 
-            final Resource resource1 = new Resource("Resource1");
-            final Resource resource2 = new Resource("Resource2");
+            final Resource resource1 = new Object();
+            final Resource resource2 = new Object();
 
             // Thread 1 tries to lock resource1 first, then resource2
             Thread t1 = new Thread(() -> {
                 synchronized (resource1) {
-                    System.out.println("Thread 1 locked " + resource1.getName());
+                    System.out.println("Thread 1 locked resource1 ");
 
                     try { Thread.sleep(100); } catch (InterruptedException e) {}
 
                     synchronized (resource2) {
-                        System.out.println("Thread 1 locked " + resource2.getName());
+                        System.out.println("Thread 1 locked resource2 ");
                     }
                 }
             });
@@ -1503,12 +1503,12 @@
             // Thread 2 tries to lock resource2 first, then resource1
             Thread t2 = new Thread(() -> {
                 synchronized (resource2) {
-                    System.out.println("Thread 2 locked " + resource2.getName());
+                    System.out.println("Thread 2 locked resource2");
 
                     try { Thread.sleep(100); } catch (InterruptedException e) {}
 
                     synchronized (resource1) {
-                        System.out.println("Thread 2 locked " + resource1.getName());
+                        System.out.println("Thread 2 locked resource2");
                     }
                 }
             });
@@ -1521,6 +1521,73 @@
             * Thread 1 now wants resource2, but it’s already locked by Thread 2 => so Thread 1 waits
             * Thread 2 now wants resource1, but it’s already locked by Thread 1 => so Thread 2 waits
             * Neither can proceed => Deadlock
+
+        ** Necessary conditions required for Deadlock (Coffman Conditions) -
+
+            *   Conditions	        Meaning
+
+                Mutual Exclusion	Only one thread can hold a particular lock at a time
+                Hold and Wait	    A thread holds one lock while waiting for another
+                No Preemption	    A lock cannot simply be forcibly taken away from its owner
+                Circular Wait	    Thread 1 waits for Thread 2, while Thread 2 waits for Thread 1
+
+                If we break any of these conditions we can prevent a deadlock
+                - Consistent lock ordering breaks circular wait
+                - Avoiding nested locks can break hold and wait
+                - Using tryLock() allows a thread to back out instead of waiting indefinitely
+            
+            * Simply using synchronized or ReentrantLock does not prevents or creates a Deadlock 
+              situation, rather we have to make sure that it doesn't follows the 4 conditions for a 
+              deadlock to apply
+
+        * Prevention of Deadlocks - 
+
+            * By maintaining a Consistent Lock Ordering -
+
+              Suppose both threads acquire locks in the same order - First Lock A, Then Lock B
+              Even if two threads execute simultaneously, one thread will acquire Lock A first
+              The other waits for Lock A without holding Lock B
+              Once the first thread completes and releases both locks, the second proceeds
+            
+            * Using ReentrantLock with tryLock() -
+                
+                tryLock() immediately returns false if the lock is unavailable
+                If a thread cannot acquire the second lock, it releases the first lock and retries
+
+            * Avoiding nested locks 
+        
+        ** How to detect a Deadlock -
+
+            We can detect a deadlock by using -
+
+            * Command Line tools such as ThreadDump - jps -l, list the PID of java processes
+              then generate a Thread dump using jcmd <PID> Thread.print
+            
+            * Use Profiling tools such as VisualVM, Grafana etc
+
+            * We can run a background task in our application to detect a deadlock and notify us
+              using ThreadMXBean
+
+        * Intrinsic vs Explicit Locks -
+
+            Intrinsic Locks(synchronized) are JVM managed, Automatic release of locks and simpler syntax 
+
+            Explicit Locks (Reentrant Locks) provides explicit API to manage and gives more control 
+            and manual unlock using lock(), unlock() and tryLock() methods
+
+        * Reentrant Locks -
+
+            It provides more control over locking including tryLock, Timed waiting for acquiring lock,
+            interruption etc as compared to synchronized
+
+            ReentrantLock lock = new ReentrantLock();
+            lock.lock();
+            try {
+                count++;
+            } finally {
+                lock.unlock();
+            }
+         ** tryLock() - acquires the lock only if object is available else it releases the lock
 
 30. *How will you make a shared counter thread-safe when accessed by multiple threads ? 
 
@@ -2300,6 +2367,23 @@
         synchronized ensures atomicity + visibility
     
     * JMM also defines ‘happens-before’ relationships to guarantee consistent thread behavior
+      
+    * Happens-before is a relationship defined by the Java Memory Model that guarantees visibility and
+      ordering between certain actions 
+      
+      Example - 
+        int data = 0;
+        volatile boolean ready = false;
+
+        // Thread 1
+        data = 100;
+        ready = true;
+
+        // Thread 2
+        if (ready) {
+            System.out.println(data);
+        }
+        If Thread 2 observes ready == true, it is guaranteed to observe data == 100 in this example
 
     * Interview ready answer -
 
