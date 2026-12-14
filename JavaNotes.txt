@@ -1073,6 +1073,36 @@
         So in summary: hashCode() is used to identify the correct bucket, and equals() is used to identify 
         the correct key inside that bucket.
 
+    ** Internal working of ConcurrentHashMap -
+
+        ConcurrentHashMap uses array of Nodes similar to HashMap and Linked List to handle the collision
+        and when list size grows they use Red-Black tree
+
+        For handling high concurrency and Thread safety without lockig the entire Map, it uses a 
+        combination of - 
+
+        1. CAS (Compare and Swap) - When two threads try to insert a value into an Empty bucket at the
+           same time, it uses CAS to insert into the bucket without using any locks
+           Only one CAS operation succeeds, while the others retry and fallbacks to synchronized
+           block
+
+        2. Synchronized blocks - When the bucket is already occupied it uses synchronized block on the 
+           head node of that bucket to ensure thread safe modifications 
+
+        3. Volatile variables - It uses volatile variables to ensure visibility of variables
+
+    * ConcurrentHashMap vs synchronizedMap -
+
+        synchronizedMap uses a Common Mutex (Mutual exclusion) i.e only one Thread can execute
+        operations on Map at a time
+        Example - Person A takes the Key and enters, Person B has to wait, Person A exits and returns
+        the keys, Now the Person B can enter
+
+        Map<String,Integer> map = Collections.synchronizedMap(new HashMap<>());
+
+        On the other hand ConcurrentHashMap provides fine grained control and CAS to handle thread
+        safety
+
 25. What precautions would you take when using objects as keys in a HashMap ?
 
     * Using IMMUTABLE object, since MUTABLE objects can change after putting them into map which can
