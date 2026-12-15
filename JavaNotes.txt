@@ -583,6 +583,30 @@
 
             * Functional interface has only one abstract method because it represents a single unit 
               of behavior — a single action or operation
+
+            * Java provides predefined Functional Interfaces from java.util.function package
+              such as Predicate, Function, Consumer, Supplier
+
+              * Predicate<T> - Accepts an Input and Returns a boolean result, implements boolean test(T t)
+                Function<T> - Accepts an Input and returns a Result, implements boolean R apply(T t)
+                Consumer<T> - Accepts an Input but doesnot returns a result, implements void accept(T t)
+                Supplier<T> - Doesnot accepts an Input but returns a result, implements T get()
+
+              * Predicate - Check something
+                Function - Transform something
+                Consumer - Consume something
+                Supplier - Supply something
+
+              * BiPredicate, BiFunction, BiConsumer - Here Bi means it accepts two Inputs
+
+                BiPredicate<Integer, Integer> isGreater = (a, b) -> a > b;
+
+                BiFunction<Integer, Integer, Integer> addAll = (a, b) -> a + b;
+
+                BiConsumer<String, Integer> printThese = (name, age) -> {
+                    System.out.println(name + age);
+                };
+                
               
         Marker Interface -> 
 
@@ -688,8 +712,14 @@
         such as OutOfMemoryError error
 
         Error - OutOfMemoryError, StackOverflowError etc
-
         Exception - ArithmeticException, IOException etc
+
+        * OutOfMemoryError - It happens when JVM is not able to allocate memory even after attempting garbage 
+          collection
+
+          StackOverflowError - Each Thread has its own Stack Memory,when this capacity is exhausted, this error
+          occurs and is often caused by deep recursions
+          
 
 19. enum -
 
@@ -1890,10 +1920,12 @@
     * Collectors.groupingBy((e)->e.getDept(),Collectors.toList()) expects a classifier function (how to group elements)
       and optionally a downstream collector (like Collectors.toList() or Collectors.toSet())
 
-    * numbers.stream().map() vs numbers.stream().flatMap() - 
+    * map() vs flatMap() - 
 
-        map - Takes one element and transforms it into one value
-        flatMap - Takes each element , transforms it into stream and then flattens all those inner streams
+        map - Takes one element and transforms it into one value i.e One To One Mapping
+
+        flatMap - Takes each element, transforms it into stream and then flattens all those inner 
+        streams, One To Many Mapping, It returns single Stream of result
 
     * Comparator.comparing(Employee::getSalary) - Compares using comparator
 
