@@ -38,8 +38,15 @@
 
     These are of two types -
 
-        BeanFactory IoC Container (Basic)
-        ApplicationContext IoC Container (Advance)
+        * BeanFactory IoC Container (Basic)
+
+        * ApplicationContext IoC Container (Advance)
+          
+          ApplicationContext extends the BeanFactory i.e it provides more features such as Automatic
+          Eager initialization of Singleton beans, Internationalization(i18n) and Event Publishing
+
+          SpringBoot by default uses ApplicationContext for bean management and it loads all Non Lazy
+          Singleton beans at the start
 
 4. Spring Beans -
 
@@ -131,6 +138,23 @@
     *   Use Constructor Injection + final for required dependencies
         Use setter injection for optional or late-bound dependencies
         Avoid field injection in real-world, testable codebases
+
+    * Why Constructor Injection is preferred over Setter or Field Injection ?
+
+        * Constructor injection allows you to declare dependencies as final i.e Immutable,
+          Once declared its reference cannot be changed
+        
+        * Constructor injection makes the dependencies EXPLICIT i.e it must be there
+          If any of the dependency is missing, the object cannot be instantiated
+
+        * Constructor injection makes circular dependencies visible during bean creation which can be
+          missed during setter injections
+
+        * It is easier to write unit tests with Constructor injection as you can instantiate the class
+          directly without starting the Spring Container
+        
+        * Setter Injection is suitable for Optional dependencies and Field Injection is generally
+          discouraged as it makes testing and dependency management tough
 
 5. Spring Configuration Types -
 
