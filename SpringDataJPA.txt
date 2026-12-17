@@ -140,14 +140,14 @@
       consistency
 
     ** Spring uses AOP proxies to manage transaction boundaries around method execution
-       So if a method is marked as private, static or final or withing same class or is not a Spring
+       So if a method is marked as private, static or final or within same class or is not a Spring
        managed Bean, Spring proxies cannot be applied and thus Transactional doesn’t works
 
     * By default Transactional checks UNCHECKED EXCEPTIONS i.e RuntimeException and its subclasses
 
     * To rollback on checked exceptions use @Transactional( rollbackFor = Exception.class ) 
 
-    * Internal method calls inside the same class won't apply @Transactional.
+    * Internal method calls inside the same class won't apply @Transactional
         example 
         class user.java
             @Transactional
@@ -191,8 +191,8 @@
                 ** Here Exception is not handled, so spring transaction marks it for Rollback and 
                    when Exception is thrown Rollback happens
     
-    2. Internal method calls for the same class, Spring Transactional doesnot apply , since Spring’s 
-       transaction management relies on proxy-based interception, which is bypassed in such cases.
+    2. Internal method calls for the same class, Spring Transactional doesnot apply, since Spring’s 
+       transaction management relies on proxy-based interception, which is bypassed in such cases
 
         Example 
           class user.java
@@ -212,38 +212,38 @@
 
     3. @Transactional(readOnly = true) is mainly used to:
 
-        Ensure consistency across multiple reads.
+        Ensure consistency across multiple reads
 
-        Improve performance by skipping dirty-checking and flushing.
+        Improve performance by skipping dirty-checking and flushing
 
-        Potentially enable database-level optimizations for read-only workloads.
+        Potentially enable database-level optimizations for read-only workloads
 
      Same-Class Method Calls
 
     4. Private Methods -
 
-        Spring proxies can’t intercept private methods.
-        Fix: Keep transactional methods public.
+        Spring proxies can’t intercept private methods
+        Fix: Keep transactional methods public
 
     5. Final or Static Methods -
 
-        final and static methods can’t be proxied.
-        Fix: Avoid marking transactional methods as final or static.
+        final and static methods can’t be proxied
+        Fix: Avoid marking transactional methods as final or static
 
     6. Exceptions Caught Internally -
 
-        Rollback only happens on unchecked exceptions. If you catch exceptions, Spring won’t see them.
-        Fix: Re-throw exceptions or use rollbackFor in @Transactional.
+        Rollback only happens on unchecked exceptions. If you catch exceptions, Spring won’t see them
+        Fix: Re-throw exceptions or use rollbackFor in @Transactional
 
     7. Calls Inside Constructors -
 
-        Transactions aren’t active during bean construction.
-        Fix: Don’t call transactional methods from constructors.
+        Transactions aren’t active during bean construction
+        Fix: Don’t call transactional methods from constructors
 
     8. Wrong Transaction Manager -
 
-        With multiple datasources, the wrong transaction manager may be used.
-        Fix: Specify the correct one in @Transactional("transactionManagerName").
+        With multiple datasources, the wrong transaction manager may be used
+        Fix: Specify the correct one in @Transactional("transactionManagerName")
 
     9. Non-Spring Managed Beans -
 
