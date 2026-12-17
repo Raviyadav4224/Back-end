@@ -497,38 +497,38 @@
     ** We use @PostConstruct to load initial data into an in-memory cache, because PostConstruct runs
        after dependency injection and thus required repositories are available
 
-11. Complete Request Flow From Client To Server and Back to the client -
+11. Complete Request Flow From Client To Server and Back to the Client -
 
-    * Servlet Filter Chain → Request passes through registered filters (Authentication, Logging, 
+    1. Servlet Filter Chain → Request passes through registered filters (Authentication, Logging, 
       CORS, etc.)
 
-    * DispatcherServlet → Receives the request and coordinates processing
+    2. DispatcherServlet → Receives the request and coordinates processing
 
-    * HandlerMapping → RequestMappingHandlerMapping (implementation of HandlerMapping) identifies the 
-      matching controller method (@RequestMapping("/users"), @RequestMapping("/orders"))
+    3. HandlerMapping → RequestMappingHandlerMapping (implementation of HandlerMapping) identifies the 
+       matching controller method (@RequestMapping("/users"), @RequestMapping("/orders"))
 
-    * HandlerExecutionChain → Returns the selected handler (HandlerMethod) along with applicable 
-      interceptors
+    4. HandlerExecutionChain → Returns the selected handler (HandlerMethod) along with applicable 
+       interceptors
 
-    * HandlerInterceptor.preHandle() → Executes before controller invocation, Can allow or stop further 
-      processing by returning true or false
+    5. HandlerInterceptor.preHandle() → Executes before controller invocation, Can allow or stop further 
+       processing by returning true or false
 
-    * HandlerAdapter → RequestMappingHandlerAdapter takes responsibility for invoking the handler
+    6. HandlerAdapter → RequestMappingHandlerAdapter takes responsibility for invoking the handler
 
-    * HandlerMethodArgumentResolver → Resolves method arguments such as @PathVariable, @RequestParam
-      and @RequestBody
+    7. HandlerMethodArgumentResolver → Resolves method arguments such as @PathVariable, @RequestParam
+       and @RequestBody
 
-    * Controller execution → getUser(101) executes and returns a Java User object
+    8. Controller execution → getUser(101) executes and returns a Java User object
 
-    * HandlerInterceptor.postHandle() → Executes after controller execution but before response 
-      rendering (or response-body processing)
+    9. HandlerInterceptor.postHandle() → Executes after controller execution but before response 
+       rendering (or response-body processing)
 
-    * HttpMessageConverter or ViewResolver → Jackson typically converts the Java User object into JSON
-      or it tries to resolve the view name using the view resolver
+    10. HttpMessageConverter or ViewResolver → Jackson typically converts the Java User object into JSON
+        or it tries to resolve the view name using the view resolver
 
-    * HandlerInterceptor.afterCompletion() → Executes after request processing is completed, useful for
-      cleanup and logging
+    11. HandlerInterceptor.afterCompletion() → Executes after request processing is completed, useful for
+        cleanup and logging
 
-    * DispatcherServlet → Filter Chain → Client → HTTP response travels back through the filter chain
-      to the client
+    12. DispatcherServlet → Filter Chain → Client → HTTP response travels back through the filter chain
+        to the client
 
