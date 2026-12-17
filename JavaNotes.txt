@@ -3070,5 +3070,21 @@
         It is an Unchecked Error
         Occurs when JVM tries to load a class and the class was present at compile-time but was missing 
         or unavailable in the runtime classpath (e.g., deleted after compilation, missing JAR file, 
-        version mismatch).
+        version mismatch)
+
+61. API Versioning -
+
+    * URI based - GET /api/v1/users/101, GET /api/v2/users/101
+
+    * Request parameter based - GET /api/users/101?version=1, GET /api/users/101?version=2
+
+    * Header based - 
+      
+      Custom Headers X-API-Version:2 
+      Or 
+      Using Accept 
+      GET /api/orders HTTP/1.1
+      Host: example.com
+      Accept: application/vnd.company.orders.v2+json
+      which is Strictly as per REST API Standards
 
