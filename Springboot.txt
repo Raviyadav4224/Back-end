@@ -500,7 +500,7 @@
 11. Complete Request Flow From Client To Server and Back to the Client -
 
     1. Servlet Filter Chain → Request passes through registered filters (Authentication, Logging, 
-      CORS, etc.)
+       CORS, etc.)
 
     2. DispatcherServlet → Receives the request and coordinates processing
 
@@ -531,4 +531,57 @@
 
     12. DispatcherServlet → Filter Chain → Client → HTTP response travels back through the filter chain
         to the client
+
+12. Internal Flow of SpringApplication.run() -
+
+    * void main() acts as starting point where SpringApplication.run() method is called
+    
+    * The SpringApplication.run() starts bootstrap process of SpringBoot Application
+
+    * It works in different stages -
+
+      * SpringApplication Initialization - 
+        
+        It creates an Object of SpringApplication and delegates it to run() method
+        
+        During initialization SpringBoot determines the Application type, which class is the Primary 
+        configuration source and which application listeners and initializers to be loaded
+    
+      * Environment Preparation -
+
+        Before creating the ApplicationContext, Springboot prepares the environment by reading
+        the application.properties or application.yml file, Environment variables or Command Line
+        arguments, Active profiles like dev prod etc
+
+        It is done before ApplicationContext creation so that before creating context, it must know
+        how to initialize certain beans
+
+      * ApplicationContext Creation -
+        
+        The Application Context gets created i.e the IoC container is created, but beans registration 
+        and instantiation is not done
+    
+      * ApplicationContext Preparation -
+        
+        SpringBoot now prepares the Context by setting the Environment, registering the Primary Configuration
+        class and preparing the context for refresh
+    
+      * ApplicationContext.refresh() -
+
+        During this, spring process configuration classes, Component scans annotations and AutoConfiguration
+        happens
+        BeanFactoryPostProcessors execute
+        BeanPostProcessors are registered
+        Singleton beans are instantiated
+        Dependencies are injected
+        Initialization callbacks execute
+        Embedded web server infrastructure is initialized and started for a web application
+
+      * Application startup completion -
+
+        Once the context has refreshed successfully 
+        - ApplicationStartedEvent is published
+        - ApplicationRunner and CommandLineRunner beans are executed
+        - ApplicationReadyEvent is published
+        - The application becomes ready to accept traffic
 
