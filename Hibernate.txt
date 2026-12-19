@@ -36,46 +36,46 @@
 
     1. Configuration - 
 
-            Reads hibernate.cfg.xml (or properties file)
-            Sets up Hibernate with:
-                DB connection details
-                Entity class mappings
-                Hibernate properties
+        Reads hibernate.cfg.xml (or properties file)
+        Sets up Hibernate with:
+            DB connection details
+            Entity class mappings
+            Hibernate properties
 
-            Configuration config = new Configuration().configure();
+        Configuration config = new Configuration().configure();
 
     2. SessionFactory (Heavyweight, Thread-safe 🔐)
 
-            Created from Configuration
-            Acts like a factory for Session objects
-            Immutable and should be created once and reused throughout the application
+        Created from Configuration
+        Acts like a factory for Session objects
+        Immutable and should be created once and reused throughout the application
 
-            SessionFactory factory = config.buildSessionFactory();
+        SessionFactory factory = config.buildSessionFactory();
 
     3. Session (Lightweight, Not thread-safe ❌) -
 
-            Created from SessionFactory
-            Responsible for:
-            CRUD operations
-            Caching (1st level)
-            Managing persistent objects
-            Session session = factory.openSession();
+        Created from SessionFactory
+        Responsible for:
+        CRUD operations
+        Caching (1st level)
+        Managing persistent objects
+        Session session = factory.openSession();
 
     4. Transaction -
 
-            Optional but strongly recommended
-            Wraps DB operations for atomicity and rollback
-            Transaction tx = session.beginTransaction();
-            session.save(user);
-            tx.commit();
+        Optional but strongly recommended
+        Wraps DB operations for atomicity and rollback
+        Transaction tx = session.beginTransaction();
+        session.save(user);
+        tx.commit();
 
     5. Query -
 
-            Used to perform:
-            HQL
-            Native SQL
-            Criteria API
-            Query query = session.createQuery("from User");
+        Used to perform:
+        HQL
+        Native SQL
+        Criteria API
+        Query query = session.createQuery("from User");
 
     6. JDBC (Database Layer) - 
 
@@ -207,7 +207,63 @@
         session.close();
         sessionFactory.close();
 
-7. CRUD Operation -
+7. Entity, EntityManager, Persistence Context and Entity Lifecycle -
+
+    * @Entity is a Java class that is used to represent a database table and it is a JPA managed entity
+
+      Example -
+
+        @Entity
+        @Table(name = "employee")
+        public class Employee {
+            @Id
+            @GeneratedValue(strategy = GenerationType.IDENTITY)
+            private Long id;
+            private String name;
+            private double salary;
+            // getters and setters
+        }
+
+    * EntityManager - 
+
+      * It is an JPA Interface used for managing entities
+
+      * It acts as a middleman between Java objects and Relational Database, instead of writing queries
+        manually for every operations it provides methods to do the same
+
+      * Its core responsibilities include performing CRUD Operations, tracking changes made to objects 
+        and it provides first level caching to reduce no of DB hits
+    
+      * Some methods includes - persist(), merge(), get(), clear(), remove(), detach() etc
+      
+      * persist()	Makes a new entity managed
+        merge()	Copies state into a managed entity
+        find()	Retrieves an entity
+        getReference()	Gets an entity reference does not loads the whole object
+        remove()	Marks an entity for deletion
+        flush()	Synchronizes changes with DB, but does not commits
+        detach()	Detaches an entity
+        clear()	Detaches all managed entities
+
+    * Persistence Context -
+
+        It is an in-memory environment for managing the entites instances
+        It maintains entity identity, track changes and sync the modifications with DB
+
+    * Entity Lifecycle -
+       
+       Transient -> Newly created object but not managed
+       Managed -> a managed object associated with Persistence context
+       Detached -> exists in memory but no longer tracked
+       Removed -> marked for database deletion
+    
+    * Dirty Checking -
+      
+      Hibernate automatically detects changes in managed entities
+      It maintains an original state and compares it with current state
+      It generates UPDATE statements for modified entites and no explicit save() method is needed
+
+8. CRUD Operation -
 
     // CREATE
         User user = new User("Ravi", "ravi@example.com");
@@ -240,15 +296,15 @@
         tx.commit();
         session.close();
 
-8. Selective and Transient -
+9. Selective and Transient -
 
-9. Lazy vs Eager loading (load vs get)-
+10. Lazy vs Eager loading (load vs get)-
 
     Lazy Loading -
 
         Loads data only when required
         Reduces no of DB hits
-        Hibernate returns a proxy object initially.
+        Hibernate returns a proxy object initially
 
         example -
             @OneToMany(mappedBy = "department", fetch = FetchType.LAZY)
@@ -274,7 +330,7 @@
         System.out.println("Department name: " + dept.getName()); // Already fetched
         session.close();
 
-10. Level 1 & Level 2 caching -
+11. Level 1 & Level 2 caching -
 
     Level 1 Caching -
 
@@ -351,7 +407,7 @@
             @org.hibernate.annotations.Cache(usage = org.hibernate.annotations.CacheConcurrencyStrategy.READ_WRITE)
             * Does Entity Level Caching
 
-11. Association Mapping -
+12. Association Mapping -
 
     OneToOne -
     OneToMany -
@@ -402,7 +458,7 @@
             DETACH	- When parent is detached from persistence context, child is too
             ALL	- Includes all of the above (except DETACH in some contexts)
 
-12. HQL -
+13. HQL -
 
     Hibernate Query Language is an Object oriented version of SQL
     Instead of Table and column names we use Java class and property names
@@ -421,10 +477,9 @@
             from User u left join u.playList p
             u.playList must be a mapped relationship (@OneToMany, etc.)
 
-        * INSERT is not possible using queries in HQL, instead use session.persist or save to save and entity
+        * INSERT is not possible using queries in HQL, instead use session.persist() or session.save()
+          to save the entity
 
         * UPDATE & DELETE can be done   
             update User set name = :name where id = :id
             delete from User where id = :id
-
-13. CRUD using HQL -
