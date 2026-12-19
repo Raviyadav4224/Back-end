@@ -536,7 +536,7 @@
 
     * void main() acts as starting point where SpringApplication.run() method is called
     
-    * The SpringApplication.run() starts bootstrap process of SpringBoot Application
+    * The SpringApplication.run() bootstraps or starts the process of SpringBoot Application
 
     * It works in different stages -
 
