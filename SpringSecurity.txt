@@ -159,7 +159,83 @@
         URL level security is done using FilterChains
         Method level is done using @PreAuthorize, @PostAuthorize, @Secured
 
-5. OAuth2 for Social Login -
+5. Spring Security Request Flow -
+
+    * User registration — Creating a new user
+
+       The client sends a registration request to POST /api/auth/register
+       
+       This endpoint is configured with permitAll(), so authentication is not required
+       
+       The controller receives the request and calls the service layer
+       
+       The service validates the input and uses PasswordEncoder (BCrypt) to hash the password
+       
+       The hashed password, username, and default role (USER) are saved through the repository into
+       the database
+
+       We hash the password; we do not encrypt it, BCrypt is one-way, so the original password cannot 
+       be decrypted
+
+    * User login — Authenticating the user
+
+      The client sends the username and raw password to POST /api/auth/login
+
+      The endpoint is also configured with permitAll()
+
+      The controller calls the authentication service, which invokes AuthenticationManager.authenticate()
+
+      The AuthenticationManager (commonly implemented by ProviderManager) delegates authentication to 
+      DaoAuthenticationProvider
+
+      DaoAuthenticationProvider calls UserDetailsService to load the user details from the database
+
+      It then uses PasswordEncoder.matches() to compare the submitted password with the stored BCrypt hash
+      If credentials are valid, an authenticated Authentication object is returned
+
+      The application uses the authenticated user's details to generate a signed JWT and sends it back 
+      to the client
+
+      Calling AuthenticationManager.authenticate() directly from our login service does not automatically
+      set the SecurityContextHolder, In our implementation, we simply use the successful authentication
+      to generate the JWT
+
+    * Subsequent API requests — JWT authentication
+
+        For every subsequent protected API request, the client sends the JWT in the Authorization header:
+        Authorization: Bearer <JWT_TOKEN>
+
+        Our custom JwtAuthenticationFilter, registered in the Spring Security filter chain, intercepts 
+        the request
+
+        It extracts the token and validates its signature and expiration
+
+        It extracts the username from the token
+
+        It calls UserDetailsService to load the user's current details and authorities from the database
+
+        If the token is valid, it creates an authenticated Authentication object and stores it in the 
+        SecurityContextHolder
+
+        The request then proceeds through the remaining security filters
+
+        This avoids sending the username and password and running the login authentication process on 
+        every API request
+
+    * Authorization — Deciding what the user can access
+
+       Once authentication is established, Spring Security's AuthorizationFilter checks whether the user 
+       has permission to access the requested endpoint
+       For example:
+        .requestMatchers("/api/user/**").authenticated()
+        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+
+       If the user is authenticated and has the required role, access is granted
+       If the user is not authenticated, the API returns 401 Unauthorized
+       If the user is authenticated but lacks the required role, the API returns 403 Forbidden
+
+6. OAuth2 for Social Login -
 
     Basic understanding of OAuth2 flows
     Understanding tokens: Access Token, Refresh Token
@@ -167,7 +243,7 @@
     Custom AccessDeniedHandler (forbidden)
     Using Redis for token blacklisting (e.g., JWT logout)
 
-6. Springboot Actuator -    
+7. Springboot Actuator -    
 
     * package - spring-boot-starter-actuator
 
