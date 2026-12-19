@@ -247,5 +247,31 @@
 
     9. Non-Spring Managed Beans -
 
-        If you call methods on a new object (not Spring-managed), no proxy → no transaction.
-        Fix: Always call through Spring beans.
+        If you call methods on a new object (not Spring-managed), no proxy → no transaction
+        Fix: Always call through Spring beans
+
+11. Optimistic Locking vs Pessimistic Locking -
+
+    * Optimistic Locking -
+
+        * It assumes that concurrent updates are rare 
+
+        * It allows multiple users to read the same entity but detects conflicts only when they try to
+          update it
+        
+        * For this we use @Version annotation
+
+        * We annotate the entity field and Hibernate manages this field and automatically updates its 
+          value whenever the an entity is updated
+
+        * If two users try to update the same entity, the first user succeds and updates the version 
+          and the second update fails due to version mismatch
+
+    * Pessimistic Locking -
+
+        * It assumes that conflicts are likely to happen and rather than managing the conflicts later
+          it requests a lock from Database directly
+        
+        * We use @Lock to lock the repository method and request a lock from the DB
+
+        * Lock Mode Types - JPA provides different lock modes such as PESSIMISTIC_READ, PESSIMISTIC_WRITE
