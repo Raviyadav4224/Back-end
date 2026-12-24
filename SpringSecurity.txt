@@ -237,6 +237,35 @@
 
 6. OAuth2 for Social Login -
 
+    * OAuth2 Resource Server -
+        
+        spring-boot-starter-oauth2-resource-server package provides ways to encode and decode JWTs 
+        without writing manual code to generate or to decode it
+        Also it sets the SecurityContextHolder automatically
+
+        JwtEncoder - Generates JWT
+        JwtDecoder - Validates JWT
+        JwtUtils - Prepares JWT claims
+        JwtAuthenticationConverter - Converts roles into Spring authorities
+
+    * Authorization Server = Issues tokens
+      Resource Server = Accepts and validates tokens
+      OAuth2 Client = Requests tokens to access protected resources
+      JWT = A token format, not an authentication protocol itself
+      OIDC = An identity layer built on top of OAuth2, used for user authentication
+
+    OAuth2.0 - 
+        
+        It is used for Authorization of the Application whether your application can access users 
+        Google drive, calender etc
+        It returns an ACCESS TOKEN which is further used for getting ID TOKEN
+
+    Open ID Connect (OIDC) - 
+
+        It is used for Authentication of the User built on top of OAuth2.0
+        It uses the ID TOKEN for authenticating the User
+
+
     Basic understanding of OAuth2 flows
     Understanding tokens: Access Token, Refresh Token
     Custom AuthenticationEntryPoint (unauthorized)
@@ -258,3 +287,18 @@
 
     * In production, Prometheus is commonly used with Actuator + Micrometer to collect and monitor metrics 
       from Spring Boot applications
+
+    * Defaults values -
+
+      * Tomcat -
+
+        server.tomcat.threads.max	200	Maximum worker threads
+        server.tomcat.threads.min-spare	10	Minimum spare worker threads
+        server.tomcat.max-connections	8192	Maximum simultaneous connections
+
+      * HikariCP -
+      
+        maximum-pool-size	10	Maximum database connections
+        minimum-idle	Same as maximum pool size	Minimum idle connections by default
+        connection-timeout	30 seconds	Maximum wait for a connection
+
