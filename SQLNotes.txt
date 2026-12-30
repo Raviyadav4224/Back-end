@@ -168,7 +168,7 @@
                 select * from Employees ;
                 select emp_id,name from Employees;
 
-    *Data Control Language (DCL) -
+    * Data Control Language (DCL) -
 
         Used to manage permission and access control
 
@@ -247,8 +247,8 @@
         Having - Used to filter the data after grouping
              select age,AVG(salary) from employees group by age having age>10;
         
-        * WHERE is used before grouping (filters rows).
-          HAVING is used after grouping (filters groups).
+        * WHERE is used before grouping (filters rows)
+          HAVING is used after grouping (filters groups)
         
         Limit - Used to limit the results
             Select * from Employees order by age DESC LIMIT 5
@@ -438,7 +438,7 @@
         be achieved using LEFT JOIN UNION RIGHT JOIN
 
         Cross join - Returns the Cartesian product of both tables (every row from Table A joins with
-            every row from Table B) i.e ( M * N )
+        every row from Table B) i.e ( M * N )
 
         Self Join - Table is joined with itself 
 
@@ -463,7 +463,7 @@
 
     LTRIM() & RTRIM() - Removes leading and trailing spaces from a given string respectively
 
-    ISNULL() - Checks if a value is NULL, returning 1 if NULL and 0 otherwise.
+    ISNULL() - Checks if a value is NULL, returning 1 if NULL and 0 otherwise
         SELECT ISNULL(NULL); -- 1
         SELECT ISNULL(10); -- 0
 
@@ -498,7 +498,7 @@
 
 13. Views -
 
-    Views are virtual table created based on the result of a SELECT query.
+    Views are virtual table created based on the result of a SELECT query
 
     It can be used to restrict user from accessing specific columns
 
@@ -528,41 +528,39 @@
 
     * Types of Indexes -    
 
-        Primary key index: Unique and not null.
+        Primary key index: Unique and not null
 
-        Unique index: Ensures unique values.
+        Unique index: Ensures unique values
 
-        Regular index: Speeds up searches.
+        Regular index: Speeds up searches
 
-        Full-text index: For text searching.
+        Full-text index: For text searching
 
-        Spatial index: For geospatial data.
+        Spatial index: For geospatial data
 
-    CREATE INDEX INDEX_NAME ON TABLE TABLE_NAME (COLUMN_NAME)
+    * CREATE INDEX INDEX_NAME ON TABLE TABLE_NAME (COLUMN_NAME)
 
-    SHOW INDEXES FROM TABLE_NAME
+    * SHOW INDEXES FROM TABLE_NAME
 
-    DROP INDEX INDEX_NAME
+    * DROP INDEX INDEX_NAME
 
     * Clustered Vs Non-Clustered Indexes ->
 
         Clustered Index -
             
-            A Clustered index determines the Physical order of data rows in a table i.e
-            It sorts the data in a table as per clustered index and MODIFIES the original table (Asc order)
-            * Only one index is allowed per table , generally Primary key is used as Clustered index
+            * A Clustered index physically sorts and stores the actual data rows in a table
+            * Only one index is allowed per table, generally Primary key is used as Clustered index
 
         Non-Clustered index -
 
-            It doesnot determines the Physical order of data rows in a table i.e
-            It sorts the data in ASC order but does not modifies the original table
-            * It can have multiple non clustered indexes
+            * A Non Clustered index creates a separate structure containing pointers back to original rows
+            * A table can have multiple non clustered indexes
 
 15. Security Vulnerabilities -
 
     SQL Injection - 
         Happens when user input is not properly sanitized and allows malicious queries 
-        to be poerformed
+        to be performed
             SELECT * FROM users WHERE username = 'admin' AND password = '' OR '1'='1';
         Above condition always evaluates to TRUE
 
@@ -722,7 +720,7 @@
     InnoDB - 
 
         * It is the DEFAULT engine of MySQL
-        * It supports ACID transactions, foreign - keys , crash recovery and is highly reliable for OLTP
+        * It supports ACID transactions, foreign - keys, crash recovery and is highly reliable for OLTP
           (Online Transaction Protocols) workloads
 
     MyISAM (My Indexed Sequential Access Method) -
@@ -746,13 +744,14 @@
 
     ACID stands for:
 
-        Atomicity: Transactions are all or nothing.
+        Atomicity - Transactions are all or nothing, Every operation in a transaction succeeds, or the 
+        entire transaction fails and undoes its changes
 
-        Consistency: Data remains consistent after transactions.
+        Consistency - Data remains consistent after transactions
 
-        Isolation: Transactions don’t interfere with each other.
+        Isolation - Transactions don’t interfere with each other
 
-        Durability: Once committed, changes persist even after crashes.
+        Durability - Once committed, changes persist even after crashes
 
 22. Normalization - 
 
@@ -761,23 +760,72 @@
     * The process involves breaking down large tables into smaller, well-structured ones and defining 
       relationships between them
 
-    * First Normal Form (1NF): Eliminating Duplicate Records
+    * First Normal Form (1NF) - Every cell must hold only one single value (no comma-separated lists),
+      and each row must be unique 
+    
+    * Second Normal Form (2NF) - 1NF +  Eliminating Partial Dependency(Split tables by Primary Key)
 
-    * Second Normal Form (2NF): 1NF +  Eliminating Partial Dependency
+    * Third Normal Form (3NF) - 2NF +  Eliminating Transitive Dependency(Split tables by non-key columns)
 
-    * Third Normal Form (3NF): 2NF +  Eliminating Transitive Dependency
+    * Example of applying Normalization -
+        
+     * Unnormalized Table
 
-23. Optimize Slow Queries -
+        OrderID	    Item	    Customer	City
+        1	        Pen,Book	Sam	        Delhi
+      
+     * 1NF - No multiple values and all rows must be unique
 
-    * Use EXPLAIN to analyze query plans.
+        OrderItems (Key: OrderID + Item)
+        OrderID	    Item	Customer	City
+        1           Pen	    Sam	        Delhi
+        1	        Book	Sam	        Delhi
+        Here Primary Key = OrderID + Item
+      
+     * 2NF - Remove partial dependency, Here Customer, City depend only on OrderID not Item
 
-    * Add proper indexes.
+        OrderItems (Key: OrderID + Item)
+        OrderID	    Item
+        1	        Pen
+        1	        Book
 
-    * Avoid SELECT *; select only needed columns.
+        Orders (Key: OrderID)
+        OrderID	Customer	City
+        1	    Sam	        Delhi
 
-    * Rewrite subqueries as joins (or vice versa).
+     * 3NF - Remove transitive dependency i.e Column that depends on another non-key column
+       Here City belongs to Customer and not OrderID
 
-    * Use LIMIT for pagination.
+        Customers (Key: Customer)
+        Customer	City
+        Sam	        Delhi
+
+23. Database Partitioning -
+
+    * Instead of keeping all records in one physical storage partition, MySQL divides the table into 
+      smaller partitions based on a partitioning strategy
+    
+    * For Example - we can partition records by year or by some list say State wise, category wise etc
+
+    * Types of partitioning -
+
+      Type	How it works	                        Example
+      RANGE	Based on ranges	                        Year, date, salary
+      LIST	Based on specific values	            State, region
+      HASH	Based on hash calculation	            Distributing records
+      KEY	MySQL calculates hash using key columns	User ID
+
+24. Optimize Slow Queries -
+
+    * Use EXPLAIN to analyze query plans
+
+    * Add proper indexes
+
+    * Avoid SELECT *; select only needed columns
+
+    * Rewrite subqueries as joins (or vice versa)
+
+    * Use LIMIT for pagination
 
 ********************************************************************************************************
 * PRACTICE QUESTIONS -
