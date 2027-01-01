@@ -548,14 +548,22 @@
 
         Clustered Index -
             
-            * A Clustered index physically sorts and stores the actual data rows in a table
+            * A Clustered index physically sorts based on Primary key and stores the actual data rows
+              in a table
             * Only one index is allowed per table, generally Primary key is used as Clustered index
 
         Non-Clustered index -
 
-            * A Non Clustered index creates a separate structure containing pointers back to original rows
+            * A Non Clustered index creates a separate data structure from the actual table rows and 
+              stores sorted copy of specified columns along with pointers which points back to original 
+              rows
             * A table can have multiple non clustered indexes
 
+            * For Example - For Employees table with emp_id as Primary Key, to get employee from a 
+              particular department, SQL has to search from all rows
+              So we can create a non clustered index say department_id which is stored as separate
+              data structure and pointers pointing back to original rows
+              
 15. Security Vulnerabilities -
 
     SQL Injection - 
@@ -800,7 +808,7 @@
         Customer	City
         Sam	        Delhi
 
-23. Database Partitioning -
+23. Database Partitioning and Sharding -
 
     * Instead of keeping all records in one physical storage partition, MySQL divides the table into 
       smaller partitions based on a partitioning strategy
@@ -815,6 +823,18 @@
       HASH	Based on hash calculation	            Distributing records
       KEY	MySQL calculates hash using key columns	User ID
 
+    * Sharding - 
+      
+      Distributing data across multiple independent database servers instead of storing
+      everything inside one database
+      
+      Example - Suppose we have Employees table with 10million records
+      we can create shards to store data 
+      Shard 1 - 1–3M - Employees
+      Shard 2 - 3–6M - Employees
+      Shard 3 - 6–10M - Employees 
+      To decide which shards stores the data, sharding key is used
+      
 24. Optimize Slow Queries -
 
     * Use EXPLAIN to analyze query plans
@@ -826,6 +846,92 @@
     * Rewrite subqueries as joins (or vice versa)
 
     * Use LIMIT for pagination
+
+25. Stored Procedures -
+
+    * Stored Procedures are precompiled collection of SQL statements stored in a database that can 
+      be executed whenever required
+    
+    * It is done to -
+      Reuse SQL Logic
+      Reduce repeated queries
+      Execute multiple SQL statements together
+      It can accept inputs and output parameters
+    
+    * Example - Get department of employees;
+      
+        CREATE PROCEDURE getEmployeesByDept(IN deptId INT)
+        BEGIN
+            SELECT * FROM employees WHERE department_id = deptId;
+        END;
+
+        CALL getEmployeesByDept(10);
+        
+26. Functions -
+
+    * A Function is a STORED Database program that accepts parameters performs operations and 
+      MUST RETURN A SINGLE VALUE USING RETURN
+    
+    * It is used to reuse calculations and business logics, it can be used inside SELECT statement
+
+    * Example - 
+
+        CREATE FUNCTION calculateAnnualSalary(monthlySalary DECIMAL(10,2))
+        RETURNS DECIMAL(12,2)
+        DETERMINISTIC
+        BEGIN
+            RETURN monthlySalary * 12;
+        END;
+
+        Usage 
+        SELECT employee_name, calculateAnnualSalary(salary) AS annual_salary FROM employees;
+
+27. Triggers -
+
+    * It is a Database program that is triggerd automatically when a specific event happens in a
+      table
+
+    * Unlike Procedures and Functions we dont call Triggers manually
+
+    * It is used for auditing purpose, automatically updating records etc
+
+    * Example -
+        
+        CREATE TABLE salary_audit (
+            employee_id INT,
+            old_salary DECIMAL(10,2),
+            new_salary DECIMAL(10,2),
+            changed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE trigger salary_update_trigger
+        AFTER UPDATE on employees
+        FOR EACH ROW
+        BEGIN
+        INSERT INTO salary_audit(employee_id,old_salary,new_salary) 
+        VALUES (OLD.id,OLD.salary,NEW.salary);
+        END
+
+28. Logical Execution Order of a Query -
+
+    * SELECT department_id, AVG(salary) AS avg_salary 
+      FROM employees 
+      WHERE salary > 30000 
+      GROUP BY department_id 
+      HAVING AVG(salary) > 40000 
+      ORDER BY avg_salary DESC 
+      LIMIT 5;
+
+    * Execution order -
+      
+      FROM - Identitfies the Table
+      WHERE - condition matching
+      GROUP BY - groups based on specified column
+      AGGREGATE FUNCTIONS - Like Count(), SUM() etc
+      HAVING - runs after grouping
+      SELECT - Selects the columns
+      ORDER BY - Sorts in ASC or DESC
+      LIMIT - Limits the result
 
 ********************************************************************************************************
 * PRACTICE QUESTIONS -
